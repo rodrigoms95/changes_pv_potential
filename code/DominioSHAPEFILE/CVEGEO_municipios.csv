@@ -1,0 +1,203 @@
+CVE_ENT,CVE_MUN,CVEGEO MUN,NOM_ENT,NOM_MUN
+09,002,9002,Ciudad de México,Azcapotzalco
+09,003,9003,Ciudad de México,Coyoacán
+09,004,9004,Ciudad de México,Cuajimalpa de Morelos
+09,005,9005,Ciudad de México,Gustavo A. Madero
+09,006,9006,Ciudad de México,Iztacalco
+09,007,9007,Ciudad de México,Iztapalapa
+09,008,9008,Ciudad de México,La Magdalena Contreras
+09,009,9009,Ciudad de México,Milpa Alta
+09,010,9010,Ciudad de México,Álvaro Obregón
+09,011,9011,Ciudad de México,Tláhuac
+09,012,9012,Ciudad de México,Tlalpan
+09,013,9013,Ciudad de México,Xochimilco
+09,014,9014,Ciudad de México,Benito Juárez
+09,015,9015,Ciudad de México,Cuauhtémoc
+09,016,9016,Ciudad de México,Miguel Hidalgo
+09,017,9017,Ciudad de México,Venustiano Carranza
+13,010,13010,Hidalgo,Atitalaquia
+13,013,13013,Hidalgo,Atotonilco de Tula
+13,016,13016,Hidalgo,Cuautepec de Hinojosa
+13,021,13021,Hidalgo,Emiliano Zapata
+13,022,13022,Hidalgo,Epazoyucan
+13,039,13039,Hidalgo,Mineral del Monte
+13,048,13048,Hidalgo,Pachuca de Soto
+13,051,13051,Hidalgo,Mineral de la Reforma
+13,052,13052,Hidalgo,San Agustín Tlaxiaca
+13,056,13056,Hidalgo,Santiago Tulantepec de Lugo Guerrero
+13,057,13057,Hidalgo,Singuilucan
+13,061,13061,Hidalgo,Tepeapulco
+13,066,13066,Hidalgo,Villa de Tezontepec
+13,069,13069,Hidalgo,Tizayuca
+13,070,13070,Hidalgo,Tlahuelilpan
+13,072,13072,Hidalgo,Tlanalapa
+13,074,13074,Hidalgo,Tlaxcoapan
+13,075,13075,Hidalgo,Tolcayuca
+13,076,13076,Hidalgo,Tula de Allende
+13,077,13077,Hidalgo,Tulancingo de Bravo
+13,082,13082,Hidalgo,Zapotlán de Juárez
+13,083,13083,Hidalgo,Zempoala
+13,063,13063,Hidalgo,Tepeji del Río de Ocampo
+15,002,15002,México,Acolman
+15,005,15005,México,Almoloya de Juárez
+15,006,15006,México,Almoloya del Río
+15,009,15009,México,Amecameca
+15,010,15010,México,Apaxco
+15,011,15011,México,Atenco
+15,013,15013,México,Atizapán de Zaragoza
+15,015,15015,México,Atlautla
+15,016,15016,México,Axapusco
+15,017,15017,México,Ayapango
+15,019,15019,México,Capulhuac
+15,020,15020,México,Coacalco de Berriozábal
+15,022,15022,México,Cocotitlán
+15,023,15023,México,Coyotepec
+15,024,15024,México,Cuautitlán
+15,025,15025,México,Chalco
+15,028,15028,México,Chiautla
+15,029,15029,México,Chicoloapan
+15,030,15030,México,Chiconcuac
+15,031,15031,México,Chimalhuacán
+15,033,15033,México,Ecatepec de Morelos
+15,034,15034,México,Ecatzingo
+15,035,15035,México,Huehuetoca
+15,036,15036,México,Hueypoxtla
+15,037,15037,México,Huixquilucan
+15,038,15038,México,Isidro Fabela
+15,039,15039,México,Ixtapaluca
+15,043,15043,México,Xalatlaco
+15,044,15044,México,Jaltenco
+15,046,15046,México,Jilotzingo
+15,049,15049,México,Joquicingo
+15,050,15050,México,Juchitepec
+15,053,15053,México,Melchor Ocampo
+15,055,15055,México,Mexicaltzingo
+15,057,15057,México,Naucalpan de Juárez
+15,058,15058,México,Nezahualcóyotl
+15,059,15059,México,Nextlalpan
+15,060,15060,México,Nicolás Romero
+15,061,15061,México,Nopaltepec
+15,062,15062,México,Ocoyoacac
+15,063,15063,México,Ocuilan
+15,065,15065,México,Otumba
+15,067,15067,México,Otzolotepec
+15,068,15068,México,Ozumba
+15,069,15069,México,Papalotla
+15,070,15070,México,La Paz
+15,072,15072,México,Rayón
+15,075,15075,México,San Martín de las Pirámides
+15,081,15081,México,Tecámac
+15,083,15083,México,Temamatla
+15,084,15084,México,Temascalapa
+15,087,15087,México,Temoaya
+15,089,15089,México,Tenango del Aire
+15,090,15090,México,Tenango del Valle
+15,091,15091,México,Teoloyucan
+15,092,15092,México,Teotihuacán
+15,093,15093,México,Tepetlaoxtoc
+15,094,15094,México,Tepetlixpa
+15,095,15095,México,Tepotzotlán
+15,096,15096,México,Tequixquiac
+15,098,15098,México,Texcalyacac
+15,099,15099,México,Texcoco
+15,100,15100,México,Tezoyuca
+15,103,15103,México,Tlalmanalco
+15,104,15104,México,Tlalnepantla de Baz
+15,106,15106,México,Toluca
+15,108,15108,México,Tultepec
+15,109,15109,México,Tultitlán
+15,115,15115,México,Xonacatlán
+15,118,15118,México,Zinacantepec
+15,120,15120,México,Zumpango
+15,121,15121,México,Cuautitlán Izcalli
+15,122,15122,México,Valle de Chalco Solidaridad
+15,125,15125,México,Tonanitla
+15,051,15051,México,Lerma
+15,054,15054,México,Metepec
+15,076,15076,México,San Mateo Atenco
+15,027,15027,México,Chapultepec
+15,073,15073,México,San Antonio la Isla
+15,012,15012,México,Atizapán
+15,018,15018,México,Calimaya
+15,101,15101,México,Tianguistenco
+15,112,15112,México,Villa del Carbón
+17,002,17002,Morelos,Atlatlahucan
+17,004,17004,Morelos,Ayala
+17,006,17006,Morelos,Cuautla
+17,007,17007,Morelos,Cuernavaca
+17,008,17008,Morelos,Emiliano Zapata
+17,009,17009,Morelos,Huitzilac
+17,011,17011,Morelos,Jiutepec
+17,018,17018,Morelos,Temixco
+17,020,17020,Morelos,Tepoztlán
+17,023,17023,Morelos,Tlalnepantla
+17,024,17024,Morelos,Tlaltizapán de Zapata
+17,026,17026,Morelos,Tlayacapan
+17,027,17027,Morelos,Totolapan
+17,028,17028,Morelos,Xochitepec
+17,029,17029,Morelos,Yautepec
+17,030,17030,Morelos,Yecapixtla
+21,001,21001,Puebla,Acajete
+21,015,21015,Puebla,Amozoc
+21,026,21026,Puebla,Calpan
+21,034,21034,Puebla,Coronango
+21,041,21041,Puebla,Cuautlancingo
+21,048,21048,Puebla,Chiautzingo
+21,060,21060,Puebla,Domingo Arenas
+21,074,21074,Puebla,Huejotzingo
+21,090,21090,Puebla,Juan C. Bonilla
+21,106,21106,Puebla,Ocoyucan
+21,114,21114,Puebla,Puebla
+21,119,21119,Puebla,San Andrés Cholula
+21,122,21122,Puebla,San Felipe Teotlalcingo
+21,125,21125,Puebla,San Gregorio Atzompa
+21,132,21132,Puebla,San Martín Texmelucan
+21,134,21134,Puebla,San Matías Tlalancaleca
+21,136,21136,Puebla,San Miguel Xoxtla
+21,138,21138,Puebla,San Nicolás de los Ranchos
+21,140,21140,Puebla,San Pedro Cholula
+21,143,21143,Puebla,San Salvador el Verde
+21,163,21163,Puebla,Tepatlaxco de Hidalgo
+21,180,21180,Puebla,Tlahuapan
+21,181,21181,Puebla,Tlaltenango
+29,001,29001,Tlaxcala,Amaxac de Guerrero
+29,002,29002,Tlaxcala,Apetatitlán de Antonio Carvajal
+29,005,29005,Tlaxcala,Apizaco
+29,006,29006,Tlaxcala,Calpulalpan
+29,009,29009,Tlaxcala,Cuaxomulco
+29,010,29010,Tlaxcala,Chiautempan
+29,015,29015,Tlaxcala,Ixtacuixtla de Mariano Matamoros
+29,017,29017,Tlaxcala,Mazatecochco de José María Morelos
+29,018,29018,Tlaxcala,Contla de Juan Cuamatzi
+29,019,29019,Tlaxcala,Tepetitla de Lardizábal
+29,021,29021,Tlaxcala,Nanacamilpa de Mariano Arista
+29,022,29022,Tlaxcala,Acuamanala de Miguel Hidalgo
+29,023,29023,Tlaxcala,Natívitas
+29,024,29024,Tlaxcala,Panotla
+29,025,29025,Tlaxcala,San Pablo del Monte
+29,026,29026,Tlaxcala,Santa Cruz Tlaxcala
+29,027,29027,Tlaxcala,Tenancingo
+29,028,29028,Tlaxcala,Teolocholco
+29,029,29029,Tlaxcala,Tepeyanco
+29,031,29031,Tlaxcala,Tetla de la Solidaridad
+29,032,29032,Tlaxcala,Tetlatlahuca
+29,033,29033,Tlaxcala,Tlaxcala
+29,035,29035,Tlaxcala,Tocatlán
+29,036,29036,Tlaxcala,Totolac
+29,041,29041,Tlaxcala,Papalotla de Xicohténcatl
+29,042,29042,Tlaxcala,Xicohtzinco
+29,043,29043,Tlaxcala,Yauhquemehcan
+29,044,29044,Tlaxcala,Zacatelco
+29,048,29048,Tlaxcala,La Magdalena Tlaltelulco
+29,049,29049,Tlaxcala,San Damián Texóloc
+29,050,29050,Tlaxcala,San Francisco Tetlanohcan
+29,051,29051,Tlaxcala,San Jerónimo Zacualpan
+29,053,29053,Tlaxcala,San Juan Huactzinco
+29,054,29054,Tlaxcala,San Lorenzo Axocomanitla
+29,056,29056,Tlaxcala,Santa Ana Nopalucan
+29,057,29057,Tlaxcala,Santa Apolonia Teacalco
+29,058,29058,Tlaxcala,Santa Catarina Ayometla
+29,059,29059,Tlaxcala,Santa Cruz Quilehtla
+29,060,29060,Tlaxcala,Santa Isabel Xiloxoxtla
+29,039,29039,Tlaxcala,Xaloztoc
+29,038,29038,Tlaxcala,Tzompantepec

@@ -1,0 +1,175 @@
+import os
+import sys
+import numpy as np
+import xarray as xr
+import pandas as pd
+import holoviews as hv
+import geoviews.feature as gf
+import geoviews as gv
+import geopandas as gpd
+from cartopy import crs
+import xesmf as xe
+from shapely.ops import clip_by_rect
+import matplotlib.ticker as ticker
+
+# Se carga el motor gráfico de Geoviews.
+gv.extension("matplotlib")
+gv.output(size = 600)
+
+def hook(plot, element):
+    cax = plot.handles["cax"]
+    ax = plot.handles["axis"]
+    bbox = ax.get_position()
+    l, b, w, h = bbox.x0, bbox.y0, bbox.width, bbox.height
+    cax.set_position([l, 0.8*b, w, 0.05*h])
+
+###############################################################################
+#------------------------------------------------------------------------------
+###############################################################################
+
+path_m = "/home/rodr/Datos/Mapas/"
+map_dir = ["DominioSHAPEFILE", "mun23gw", "dest23gw", "ne_10m_graticules_1" ] 
+path_map = [path_m + x for x in map_dir]
+
+# Cargamos los municipios y mapas.
+mega_shp = gpd.read_file( path_map[0],
+    encoding = "utf-8" ).dissolve()
+# Límites del país con padding.
+bounds = tuple(mega_shp.buffer(0.1).total_bounds)
+#bounds = (xlim[0], ylim[0], xlim[1], ylim[1])
+mega = gv.Path(mega_shp).opts( linewidth = 4, color = "k",
+    projection = crs.Mercator() )
+# Cargamos los municipios y mapas.
+mun = gpd.read_file( path_map[1],
+    encoding = "utf-8" )[["NOMGEO", "geometry"]]
+mun["geometry"] = mun["geometry"].apply( clip_by_rect, args = bounds )
+mun = mun[~mun["geometry"].is_empty]
+mun = gv.Path(mun).opts( linewidth = 0.25, color = "k",
+    projection = crs.Mercator() )
+# Divisiones estatales.
+states = gpd.read_file( path_map[2],
+    encoding = "utf-8" )[["NOMGEO", "geometry"]]
+states["geometry"] = states["geometry"].apply( clip_by_rect, args = bounds )
+states = states[~states["geometry"].is_empty]
+states = gv.Path(states).opts( linewidth = 1.5, color = "k",
+    projection = crs.Mercator() )
+# lineas de latitud y longitud
+grid = gpd.read_file( path_map[3] )[ ["display", "geometry"] ]
+grid["geometry"] = grid["geometry"].apply( clip_by_rect, args = bounds )
+grid = grid[~grid["geometry"].is_empty]
+grid = gv.Path( grid ).opts( linewidth = 1, color = "k",
+    linestyle = "dashdot", projection = crs.Mercator() )
+lines = ( states * grid * mun * mega )
+
+###############################################################################
+#------------------------------------------------------------------------------
+###############################################################################
+
+# Valor a comparar
+comp = ""
+v = "Temperature"
+title_0 = "mean surface temperature"
+clim = (0, 6)
+units = "°C"
+
+# Escenario
+scn = ["1995_2014", "2040_2060"]
+
+# Cargamos los datos diarios
+dir_r  = [f"/datos/rodr/recurso_solar/WRF/{x}/{x}{comp}.nc" for x in scn]
+ds_1_t = xr.open_dataset(dir_r[0])[[v]]
+ds_1_t = ds_1_t.sel({"XTIME": ds_1_t["XTIME"].dt.year.isin(range(1998, 2015))})
+ds_2_t = xr.open_dataset(dir_r[1])[[v]]
+# Cargamos los datos promedio
+dir_r  = [f"/datos/rodr/recurso_solar/WRF/{x}/{x}{comp}_mean.nc" for x in scn]
+#ds_1 = xr.open_dataset(dir_r[0])
+ds_2 = xr.open_dataset(dir_r[1])[[v]]
+ds_1 = ds_1_t.mean("XTIME")
+
+# Graficamos
+title = "2006-2050"
+
+# Graficamos el cambio
+ds_p = (ds_2 - ds_1)
+ds_p["XLONG"] = ds_p["XLONG"].isel(south_north=0)
+ds_p["XLAT"] = ds_p["XLAT"].isel(west_east=0)
+ds_p = ds_p.swap_dims({"south_north":"XLAT", "west_east":"XLONG"})
+ds_p = ds_p.rename_vars({v: units})
+ds_p = ds_p.rio.set_spatial_dims(
+    x_dim="XLONG", y_dim="XLAT").rio.write_crs(mega_shp.crs)
+ds_p = ds_p.rio.clip(mega_shp.geometry)
+opt = { "colorbar": True, "cmap": "Reds", "projection": crs.Mercator(),
+    "fontscale": 5, "yticks": 4, "xticks": 5, "clim":clim, "title": title,
+    "colorbar_opts": {"format": "{x:,.0f}", "ticks":ticker.MultipleLocator(2)}}
+a = gv.QuadMesh(gv.Dataset(ds_p, ["XLONG", "XLAT"],
+    vdims = units)).options(**opt)
+img_2050 = a * lines
+
+print(ds_p.to_dataframe()[[units]].describe())
+
+ds_p = ds_p.rename({units: v})
+ds_p.to_netcdf("../data/figure_4a.nc")
+
+###############################################################################
+#------------------------------------------------------------------------------
+###############################################################################
+
+# Escenario
+scn = ["1995_2014", "2080_2089"]
+
+# Cargamos los datos diarios
+dir_r  = [f"/datos/rodr/recurso_solar/WRF/{x}/{x}{comp}.nc" for x in scn]
+ds_1_t = xr.open_dataset(dir_r[0])[[v]]
+ds_1_t = ds_1_t.sel({"XTIME": ds_1_t["XTIME"].dt.year.isin(range(1998, 2015))})
+ds_2_t = xr.open_dataset(dir_r[1])[[v]]
+# Cargamos los datos promedio
+dir_r  = [f"/datos/rodr/recurso_solar/WRF/{x}/{x}{comp}_mean.nc" for x in scn]
+#ds_1 = xr.open_dataset(dir_r[0])
+ds_2 = xr.open_dataset(dir_r[1])[[v]]
+ds_1 = ds_1_t.mean("XTIME")
+
+# Graficamos
+title = "2006-2085"
+
+# Graficamos el cambio
+ds_p = (ds_2 - ds_1)
+ds_p["XLONG"] = ds_p["XLONG"].isel(south_north=0)
+ds_p["XLAT"] = ds_p["XLAT"].isel(west_east=0)
+ds_p = ds_p.swap_dims({"south_north":"XLAT", "west_east":"XLONG"})
+ds_p = ds_p.rename_vars({v: units})
+ds_p = ds_p.rio.set_spatial_dims(
+    x_dim="XLONG", y_dim="XLAT").rio.write_crs(mega_shp.crs)
+ds_p = ds_p.rio.clip(mega_shp.geometry)
+opt = { "colorbar": True, "cmap": "Reds", "projection": crs.Mercator(),
+    "fontscale": 5, "yticks": 4, "xticks": 5, "clim":clim, "title": title,
+    "colorbar_opts": {"format": "{x:,.0f}", "ticks":ticker.MultipleLocator(2)}}
+a = gv.QuadMesh(gv.Dataset(ds_p, ["XLONG", "XLAT"],
+    vdims = units)).options(**opt)
+img_2085 = a * lines
+
+print(ds_p.to_dataframe()[[units]].describe())
+
+ds_p = ds_p.rename({units: v})
+ds_p.to_netcdf("../data/figure_4b.nc")
+
+###############################################################################
+#------------------------------------------------------------------------------
+###############################################################################
+
+import holoviews as hv
+
+# 1. Replace the Jupyter '%%opts Layout' magic with standard Python .opts()
+layout = (img_2050 + img_2085).opts(
+    hv.opts.Layout(
+        hspace=0.3,
+        sublabel_format="",
+        sublabel_position=(0, 0),
+        title=f"Change in {title_0}",
+        show_title=True,
+        fontsize={"title": 12 * 5},
+    )
+).cols(2)
+
+
+# 2. Save the figure directly to a file (PNG, PDF, or SVG)
+hv.save(layout, "../figures/figure_4.png", dpi=300)
