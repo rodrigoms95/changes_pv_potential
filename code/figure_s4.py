@@ -260,6 +260,7 @@ img_2085 = a * hatch * lines
 
 print(ds_p.to_dataframe()[[units]].describe())
 
+ds_ps = ds_p.copy()
 ds_p = ds_p.rename({"%": "pct_change"})
 ds_p.to_netcdf("../data/figure_s4b.nc")
 table.to_csv("../data/figure_s4b.csv")
@@ -299,7 +300,7 @@ clim = (-12, 12)
 units = "%"
 
 # Escenario
-scn = ["1995_2014", "2040_2060"]
+scn = ["1995_2014", "2080_2089"]
 
 # Cargamos los datos diarios
 dir_r  = [f"/datos/rodr/recurso_solar/WRF/{x}/{x}{comp}.nc" for x in scn]
@@ -331,42 +332,6 @@ da_p = da_p.rio.set_spatial_dims(x_dim="XLONG", y_dim="XLAT").rio.write_crs(
 )
 da_p_clipped = da_p.rio.clip(mega_shp.geometry)
 
-
-# 4. Apply Benjamini-Hochberg FDR only to valid (non-NaN) grid cells inside the shapefile
-p_flat = da_p_clipped.values.ravel()
-valid_mask = ~np.isnan(p_flat)
-
-p_fdr_flat = np.full_like(p_flat, np.nan)
-p_fdr_flat[valid_mask] = false_discovery_control(
-    p_flat[valid_mask], method="bh"
-)
-
-da_p_fdr = da_p_clipped.copy(data=p_fdr_flat.reshape(da_p_clipped.shape))
-
-# 5. Identify non-significant points (p_fdr > 0.05 or 0.10) for hatching
-# Note: Wilks (2016) recommends alpha_FDR = 0.10 when targeting a global 0.05 level on correlated fields
-alpha_fdr = 0.10
-ds_i = xr.where(
-    da_p_fdr.notnull(), xr.where(da_p_fdr > alpha_fdr, 1.0, 0.0), np.nan
-).to_dataset(name=v)
-
-# Convert to points for GeoViews hatching (matches your existing logic)
-table = ds_i.to_dataframe().reset_index()
-table = table[table[v] == 1]
-table = table[
-    (table["XLAT"] < bounds[3])
-    & (table["XLAT"] > bounds[1])
-    & (table["XLONG"] < bounds[2])
-    & (table["XLONG"] > bounds[0])
-]
-hatch = gv.Points(table, kdims=["XLONG", "XLAT"], vdims=v).opts(
-    color="k", s=10, alpha=1.0
-)
-
-print(
-    f"% of significant points (FDR): {(100 * (1 - ds_i[v].mean())).values:.2f}%"
-)
-
 # Graficamos el cambio
 ds_1 = ds_1_yr.mean("XTIME")
 ds_2 = ds_2_yr.mean("XTIME")
@@ -385,8 +350,6 @@ opt = { "colorbar": True, "cmap": "bwr", "projection": crs.Mercator(),
 a = gv.QuadMesh(gv.Dataset(ds_p, ["XLONG", "XLAT"],
     vdims = units)).options(**opt)
 img_2050 = a * hatch * lines
-
-ds_ps = ds_p.copy()
 
 ###############################################################################
 #------------------------------------------------------------------------------

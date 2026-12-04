@@ -151,7 +151,7 @@ ds_p = ds_p.swap_dims({"south_north":"XLAT", "west_east":"XLONG"})
 ds_p = ds_p.rename_vars({v: units})
 ds_p = ds_p.rio.set_spatial_dims(
     x_dim="XLONG", y_dim="XLAT").rio.write_crs(mega_shp.crs)
-title = "2006-2050"
+title = "PV generation"
 ds_p = ds_p.rio.clip(mega_shp.geometry)
 opt = { "colorbar": True, "cmap": "bwr", "projection": crs.Mercator(),
 "fontscale": 5, "yticks": 4, "xticks": 5, "clim":clim, "title": title,
@@ -160,8 +160,7 @@ a = gv.QuadMesh(gv.Dataset(ds_p, ["XLONG", "XLAT"],
     vdims = units)).options(**opt)
 img_1 = a * hatch * lines
 
-ds_p.to_dataframe()[[units]].describe(
-    ).style.format(thousands=",", precision=2)
+print(ds_p.to_dataframe()[[units]].describe())
 
 ds_p = ds_p.rename({"%": "pct_change"})
 ds_p.to_netcdf("../data/figure_s3a.nc")
@@ -175,7 +174,7 @@ table.to_csv("../data/figure_s3a.csv")
 comp = "_max"
 v = "P_mp"
 title_0 = "peak generation"
-clim = (-1.8, 1.8)
+clim = (-2.5, 2.5)
 units = "%"
 
 # Escenario
@@ -187,8 +186,8 @@ ds_1_t = xr.open_dataset(dir_r[0])[[v]]
 ds_2_t = xr.open_dataset(dir_r[1])[[v]]
 
 # 1. Resample daily data to annual sums so samples are independent
-ds_1_yr = ds_1_t.resample({"XTIME": "YS"}).sum()
-ds_2_yr = ds_2_t.resample({"XTIME": "YS"}).sum()
+ds_1_yr = ds_1_t.resample({"XTIME": "YS"}).mean()
+ds_2_yr = ds_2_t.resample({"XTIME": "YS"}).mean()
 
 # 2. Run Student's t-test on annual values (Welch's t-test with equal_var=False is safest)
 _, p_vals = ttest_ind(
@@ -257,7 +256,7 @@ ds_p = ds_p.swap_dims({"south_north": "XLAT", "west_east": "XLONG"})
 ds_p = ds_p.rename_vars({v: units})
 ds_p = ds_p.rio.set_spatial_dims(
     x_dim="XLONG", y_dim="XLAT").rio.write_crs(mega_shp.crs)
-title = "2006-2085"
+title = "peak generation"
 ds_p = ds_p.rio.clip(mega_shp.geometry)
 opt = { "colorbar": True, "cmap": "bwr", "projection": crs.Mercator(),
 "fontscale": 5, "yticks": 4, "xticks": 5, "clim":clim, "title": title,
@@ -266,8 +265,7 @@ a = gv.QuadMesh(gv.Dataset(ds_p, ["XLONG", "XLAT"],
     vdims = units)).options(**opt)
 img_2 = a * hatch * lines
 
-ds_p.to_dataframe()[[units]].describe(
-    ).style.format(thousands=",", precision=2)
+print(ds_p.to_dataframe()[[units]].describe())
 
 ds_p = ds_p.rename({"%": "pct_change"})
 ds_p.to_netcdf("../data/figure_s3b.nc")
@@ -281,7 +279,7 @@ table.to_csv("../data/figure_s3b.csv")
 comp = "_max"
 v = "perc_morning"
 title_0 = "% of morning generation"
-clim = (-1.5, 1.5)
+clim = (-3, 3)
 units = "%"
 
 # Escenario
@@ -293,8 +291,8 @@ ds_1_t = xr.open_dataset(dir_r[0])[[v]]
 ds_2_t = xr.open_dataset(dir_r[1])[[v]]
 
 # 1. Resample daily data to annual sums so samples are independent
-ds_1_yr = ds_1_t.resample({"XTIME": "YS"}).sum()
-ds_2_yr = ds_2_t.resample({"XTIME": "YS"}).sum()
+ds_1_yr = ds_1_t.resample({"XTIME": "YS"}).mean()
+ds_2_yr = ds_2_t.resample({"XTIME": "YS"}).mean()
 
 # 2. Run Student's t-test on annual values (Welch's t-test with equal_var=False is safest)
 _, p_vals = ttest_ind(
@@ -363,7 +361,7 @@ ds_p = ds_p.swap_dims({"south_north": "XLAT", "west_east": "XLONG"})
 ds_p = ds_p.rename_vars({v: units})
 ds_p = ds_p.rio.set_spatial_dims(
     x_dim="XLONG", y_dim="XLAT").rio.write_crs(mega_shp.crs)
-title = "2006-2085"
+title = "% of morning generation"
 ds_p = ds_p.rio.clip(mega_shp.geometry)
 opt = { "colorbar": True, "cmap": "bwr", "projection": crs.Mercator(),
 "fontscale": 5, "yticks": 4, "xticks": 5, "clim":clim, "title": title,
@@ -372,8 +370,7 @@ a = gv.QuadMesh(gv.Dataset(ds_p, ["XLONG", "XLAT"],
     vdims = units)).options(**opt)
 img_3 = a * hatch * lines
 
-ds_p.to_dataframe()[[units]].describe(
-    ).style.format(thousands=",", precision=2)
+print(ds_p.to_dataframe()[[units]].describe())
 
 ds_p = ds_p.rename({"%": "pct_change"})
 ds_p.to_netcdf("../data/figure_s3c.nc")
@@ -467,7 +464,7 @@ ds_p = ds_p.swap_dims({"south_north":"XLAT", "west_east":"XLONG"})
 ds_p = ds_p.rename_vars({v: units})
 ds_p = ds_p.rio.set_spatial_dims(
     x_dim="XLONG", y_dim="XLAT").rio.write_crs(mega_shp.crs)
-title = "2006-2085"
+title = "global horizontal irradiance"
 ds_p = ds_p.rio.clip(mega_shp.geometry)
 opt = { "colorbar": True, "cmap": "bwr", "projection": crs.Mercator(),
 "fontscale": 5, "yticks": 4, "xticks": 5, "clim":clim, "title": title,
@@ -476,8 +473,7 @@ a = gv.QuadMesh(gv.Dataset(ds_p, ["XLONG", "XLAT"],
     vdims = units)).options(**opt)
 img_4 = a * hatch * lines
 
-ds_p.to_dataframe()[[units]].describe(
-    ).style.format(thousands=",", precision=2)
+print(ds_p.to_dataframe()[[units]].describe())
 
 ds_p = ds_p.rename({"%": "pct_change"})
 ds_p.to_netcdf("../data/figure_s3d.nc")

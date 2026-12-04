@@ -88,8 +88,8 @@ ds_1_t["XLAT"] = ds_1_t["XLAT"].isel({"XTIME": 0}).drop_vars("XTIME")
 ds_2_t["XLAT"] = ds_2_t["XLAT"].isel({"XTIME": 0}).drop_vars("XTIME")
 
 # 1. Resample daily data to annual sums so samples are independent
-ds_1_yr = ds_1_t.resample({"XTIME": "YS"}).sum()
-ds_2_yr = ds_2_t.resample({"XTIME": "YS"}).sum()
+ds_1_yr = ds_1_t.resample({"XTIME": "YS"}).mean()
+ds_2_yr = ds_2_t.resample({"XTIME": "YS"}).mean()
 
 # 2. Run Student's t-test on annual values (Welch's t-test with equal_var=False is safest)
 _, p_vals = ttest_ind(
@@ -189,8 +189,8 @@ ds_1_t["XLAT"] = ds_1_t["XLAT"].isel({"XTIME": 0}).drop_vars("XTIME")
 ds_2_t["XLAT"] = ds_2_t["XLAT"].isel({"XTIME": 0}).drop_vars("XTIME")
 
 # 1. Resample daily data to annual sums so samples are independent
-ds_1_yr = ds_1_t.resample({"XTIME": "YS"}).sum()
-ds_2_yr = ds_2_t.resample({"XTIME": "YS"}).sum()
+ds_1_yr = ds_1_t.resample({"XTIME": "YS"}).mean()
+ds_2_yr = ds_2_t.resample({"XTIME": "YS"}).mean()
 
 # 2. Run Student's t-test on annual values (Welch's t-test with equal_var=False is safest)
 _, p_vals = ttest_ind(
