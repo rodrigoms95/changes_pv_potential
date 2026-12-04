@@ -491,7 +491,7 @@ layout = (img_1+img_2+img_3+img_4).opts(
         hspace=0.3,
         sublabel_format="",
         sublabel_position=(0, 0),
-        title=f"Change in {title_0}",
+        title=f"Effect of urban expansion by 2040-2060",
         show_title=True,
         fontsize={"title": 12 * 5},
     )
